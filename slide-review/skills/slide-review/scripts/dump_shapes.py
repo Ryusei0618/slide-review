@@ -6,7 +6,7 @@ from lxml import etree
 P = "http://schemas.openxmlformats.org/presentationml/2006/main"
 A = "http://schemas.openxmlformats.org/drawingml/2006/main"
 NS = {"p": P, "a": A}
-src = sys.argv[1] if len(sys.argv) > 1 else r"E:\Zcode Data\ppt\1.4 加速度.pptx"
+src = sys.argv[1] if len(sys.argv) > 1 else r"E:\DSH Data\ppt\1.4 加速度.pptx"
 z = zipfile.ZipFile(src)
 files = sorted([n for n in z.namelist() if re.match(r"ppt/slides/slide\d+\.xml$", n)],
                key=lambda n: int(re.search(r"(\d+)", n.split("/")[-1]).group(1)))
